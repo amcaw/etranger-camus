@@ -30,6 +30,13 @@ uv run --with numpy scripts/voix.py camus_lit_letranger.mp3
 - `scripts/voix.py` : aligne ces mots sur `etranger.txt`, cale les coupures sur les silences, découpe l'audio et affiche les phrases absentes ou suspectes.
 - `src/lib/data/voix.json` : le début et la fin de chaque phrase, en secondes dans son chapitre.
 
+Deux phrases n'ont pas de bornes (`null`), vérifié en retranscrivant les passages avec whisper-large-v3-turbo et whisper-large-v3 et en mesurant l'énergie du son :
+
+- 2246, « Les autres aussi, on les condamnerait un jour. » (partie 2, chapitre V) : Camus ne la lit pas. Les deux modèles enchaînent « privilégiés » et « Lui aussi » avec 0,15 s de silence entre les deux.
+- 787, « Ah ! » (partie 1, chapitre IV) : le son est continu entre « charogne » et « il peut bien crever ». Un seul des deux modèles entend un « Oh ». Il est soit très bref et collé au mot précédent, soit absent : pas tranché sans écoute.
+
+Les notes affichées pour ces phrases sont dans `absencesVoix` (`src/lib/roman.ts`), indexées par numéro de phrase : à mettre à jour si le découpage change.
+
 À relancer si le découpage des phrases change.
 
 Pour un site en ligne, héberger le contenu de `audio/phrases/` et donner son adresse au moment du build : `VITE_VOIX_URL=https://… npm run build`. Sans cette variable, le site généré n'a pas de son. Si l'adresse est sur un autre domaine, il doit autoriser les requêtes CORS.

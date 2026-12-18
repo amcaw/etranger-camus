@@ -258,6 +258,8 @@
 			<p>
 				Le débit vient de la lecture du roman par Camus à la radio, enregistrée en trois jours, les 7, 8 et 9 avril 1954. Une reconnaissance vocale donne l'heure de chaque mot, puis le script
 				l'aligne sur le texte. Les silences entre les phrases ne comptent pas, et la courbe est lissée sur les phrases voisines.
+				Deux phrases sur 2276 n'ont pas de durée. Camus ne lit pas « Les autres aussi, on les… », au chapitre V de la deuxième partie. Le « Ah ! »
+				du chapitre IV de la première partie n'a pas pu être séparé du mot qui le précède. Le débit repose donc sur 2274 phrases.
 			</p>
 			<p>
 				Pour des raisons de droits, cette page ne publie ni le texte intégral, seulement les premiers mots de chaque phrase, ni la voix de

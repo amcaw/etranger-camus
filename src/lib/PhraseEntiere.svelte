@@ -3,7 +3,7 @@
 	import { lecteur } from './lecteur.svelte';
 	import { AVEC_VOIX, chargerMots, chargerTexte, LECTURE_EN_LIGNE, LOCAL, textePret } from './local';
 	import Onde from './Onde.svelte';
-	import { chapitres, phrases, voix } from './roman';
+	import { absencesVoix, chapitres, phrases, voix } from './roman';
 
 	let { index, fermer, avecVoix, basculerVoix }: { index: number; fermer: () => void; avecVoix: boolean; basculerVoix: () => void } = $props();
 
@@ -72,6 +72,7 @@
 		<figcaption>
 			<span>Partie {chapitre.partie}, chapitre {chapitre.chapitre}</span>
 			<span>{phrase.n} {phrase.n > 1 ? 'mots' : 'mot'}{phrase.m.length ? `, dont ${phrase.m.join(', ')}` : ''}</span>
+			{#if absencesVoix[index]}<span>{absencesVoix[index]}</span>{/if}
 			{#if absent}<span>Seul le début de la phrase est publié.</span>{/if}
 			{#if AVEC_VOIX && !avecVoix}<button class="entendre" onclick={basculerVoix}>Entendre Camus lire cette phrase</button>{/if}
 			{#if !AVEC_VOIX}<a class="entendre" href={LECTURE_EN_LIGNE} target="_blank" rel="noopener">Écouter la lecture de Camus sur YouTube</a>{/if}

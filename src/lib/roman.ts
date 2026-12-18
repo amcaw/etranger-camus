@@ -53,6 +53,11 @@ export const { phrases, chapitres, reperes, faits } = brut as {
 
 export const voix = bornesVoix as ([number, number] | null)[];
 
+export const absencesVoix: Record<number, string> = {
+	787: "Pas de durée : la reconnaissance vocale ne distingue pas ce « Ah ! » du mot qui le précède.",
+	2246: "Pas de durée : Camus ne lit pas cette phrase dans l'enregistrement de 1954."
+};
+
 const ECART = 4;
 const PORTEE = 14;
 
