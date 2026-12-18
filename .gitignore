@@ -1,0 +1,9 @@
+node_modules
+.svelte-kit
+build
+.DS_Store
+etranger.txt
+audio
+*.mp3
+video/sortie
+propositions

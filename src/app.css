@@ -1,0 +1,47 @@
+:root {
+	color-scheme: dark;
+	--fond: #0d0f12;
+	--encre: #e9ebee;
+	--sourdine: #a0a8b2;
+	--filet: #2a2f36;
+	--survol: #1a1e23;
+	--proces: #a9d3f5;
+	--soleil: #ffd23f;
+	--voix: #4fc3b0;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--fond);
+	color: var(--encre);
+	font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid var(--proces);
+	outline-offset: 2px;
+}

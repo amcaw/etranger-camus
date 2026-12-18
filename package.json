@@ -1,0 +1,31 @@
+{
+	"name": "etranger-bande-thermique",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"scripts": {
+		"data": "node scripts/analyse.mjs",
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"video": "node video/rendre.mjs"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^3.0.11",
+		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/vite-plugin-svelte": "^6.2.4",
+		"@types/d3": "^7.4.3",
+		"@types/node": "^22.20.8",
+		"playwright-core": "^1.66.1",
+		"svelte": "^5.61.1",
+		"svelte-check": "^4.8.1",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.8"
+	},
+	"dependencies": {
+		"@fontsource-variable/archivo": "^5.3.1",
+		"@fontsource-variable/eb-garamond": "^5.3.1",
+		"d3": "^7.9.2"
+	}
+}
