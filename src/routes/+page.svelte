@@ -195,7 +195,7 @@
 			<h2>{repere.nom}</h2>
 			<p>{repere.note}</p>
 			<dl>
-				<div><dt>Chaleur pour 1 000 mots</dt><dd>{nombre(repere.chaleur)}</dd><dd class="livre">livre : {nombre(moyennes.chaleur)}</dd></div>
+				<div><dt>Chaleur pour 1000 mots</dt><dd>{nombre(repere.chaleur)}</dd><dd class="livre">livre : {nombre(moyennes.chaleur)}</dd></div>
 				<div><dt>Mots par phrase</dt><dd>{nombre(repere.longueur)}</dd><dd class="livre">livre : {nombre(moyennes.longueur)}</dd></div>
 				<div><dt>Mots par minute</dt><dd>{nombre(debitEntre(repere.debut, repere.fin), 0)}</dd><dd class="livre">livre : {nombre(debitMoyen, 0)}</dd></div>
 			</dl>
@@ -228,7 +228,7 @@
 			<div class="defile">
 				<table>
 					<thead>
-						<tr><th scope="col">Chapitre</th><th scope="col">Phrases</th><th scope="col">Mots</th><th scope="col">Mots par phrase</th><th scope="col">Chaleur pour 1 000 mots</th><th scope="col">Mots par minute</th></tr>
+						<tr><th scope="col">Chapitre</th><th scope="col">Phrases</th><th scope="col">Mots</th><th scope="col">Mots par phrase</th><th scope="col">Chaleur pour 1000 mots</th><th scope="col">Mots par minute</th></tr>
 					</thead>
 					<tbody>
 						{#each chapitres as c (c.debut)}

@@ -46,7 +46,7 @@ const ressort = (v: number) => {
 };
 const melange = (a: number, b: number, v: number) => a + (b - a) * v;
 const fenetre = (t: number, a: number, b: number, entree = 0.5, fin = 0.5) => Math.min(sortie(segment(t, a, a + entree)), 1 - doux(segment(t, b - fin, b)));
-const nombreFr = (v: number, decimales = 0) => v.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+const nombreFr = (v: number, decimales = 0) => v.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales, useGrouping: false });
 
 type Ctx = CanvasRenderingContext2D;
 

@@ -122,7 +122,7 @@ export const soleils = phrases.flatMap((p, i) => (p.m.some((m) => /^soleils?$/.t
 export const soleilsPlage = soleils.filter((i) => chapitres[phrases[i].c].partie === 1 && chapitres[phrases[i].c].chapitre === 'VI').length;
 
 export const nombre = (v: number, decimales = 1) =>
-	v.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+	v.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales, useGrouping: false });
 
 export const nomChapitre = (c: number) =>
 	`${chapitres[c].partie === 1 ? 'Première' : 'Deuxième'} partie, chapitre ${chapitres[c].chapitre}`;
