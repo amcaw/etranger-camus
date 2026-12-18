@@ -256,7 +256,7 @@
 				mots. Quand plusieurs phrases partagent un même pixel, la bande montre la plus longue et la plus chaude.
 			</p>
 			<p>
-				Le débit vient de la lecture du roman par Camus à la radio. Une reconnaissance vocale donne l'heure de chaque mot, puis le script
+				Le débit vient de la lecture du roman par Camus à la radio, enregistrée en trois jours, les 7, 8 et 9 avril 1954. Une reconnaissance vocale donne l'heure de chaque mot, puis le script
 				l'aligne sur le texte. Les silences entre les phrases ne comptent pas, et la courbe est lissée sur les phrases voisines.
 			</p>
 			<p>

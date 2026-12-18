@@ -380,8 +380,8 @@ function compteur(ctx: Ctx, valeur: string, x: number, y: number, p: Police & { 
 
 function filigrane(ctx: Ctx, t: number) {
 	const a = Math.min(segment(t, 5.6, 6.4), 1 - segment(t, DUREE - 6, DUREE - 5.4));
-	ecrire(ctx, "L'ÉTRANGER, PHRASE PAR PHRASE", M, 76, { taille: 20, poids: 700, etroit: true, couleur: SOURDINE, alpha: a });
-	const chapitre = t < 30 ? 'LA CHALEUR' : t < 37 ? 'LE MEURTRE' : t < 66.5 ? 'LA VOIX' : 'LE PROCÈS';
+	ecrire(ctx, "L'ÉTRANGER EN UN GRAPHIQUE", M, 76, { taille: 20, poids: 700, etroit: true, couleur: SOURDINE, alpha: a });
+	const chapitre = t < 30 ? 'CHAMP LEXICAL DE LA CHALEUR' : t < 37 ? 'LE MEURTRE' : t < 66.5 ? 'LA VOIX' : 'LE PROCÈS';
 	if (t > 13) ecrire(ctx, chapitre, LARGEUR - M, 76, { taille: 20, poids: 700, etroit: true, couleur: t < 30 ? couleur(40) : t < 37 ? ENCRE : t < 66.5 ? VOIX : PROCES, alpha: a, align: 'right' });
 	ctx.globalAlpha = a;
 	ctx.fillStyle = FILET;
@@ -402,8 +402,7 @@ function sceneOuverture(ctx: Ctx, d: Donnees, t: number) {
 	const largeur = (LARGEUR - 2 * M) * sortie(segment(t, debut, debut + 2.24));
 	ctx.fillRect(M, 520, largeur, 4);
 	ctx.globalAlpha = 1;
-	ecrire(ctx, 'Albert Camus lit son roman à la radio, 1954.', M, 900, { taille: 34, poids: 500, couleur: VOIX, alpha: a * sortie(segment(t, 3.1, 3.7)) });
-	ecrire(ctx, 'Les deux premières lignes de L’Étranger.', M, 948, { taille: 28, couleur: SOURDINE, alpha: a * sortie(segment(t, 3.4, 4)) });
+	ecrire(ctx, 'En 1954, Albert Camus lit son roman L’Étranger pour la radio', M, 900, { taille: 34, poids: 500, couleur: VOIX, alpha: a * sortie(segment(t, 3.1, 3.7)) });
 }
 
 const VUE_LIVRE: Vue = { d0: 0, d1: TOTAL, y: 600, h: 430, pousse: TOTAL + 1, chaleur: TOTAL + 1, alpha: 1 };
@@ -430,14 +429,14 @@ function sceneLivre(ctx: Ctx, d: Donnees, t: number) {
 	const v = t < 30 ? vueA(t) : { ...VUE_LIVRE, alpha: 1 - doux(segment(t, 36.4, 37.2)) };
 	const visible = t < 30 ? 1 : v.alpha;
 	const lettre = 1 - doux(segment(t, 12.6, 13.2));
-	titre(ctx, "L'Étranger d'Albert Camus, phrase par phrase.", M, 230, t, 6, 13.1, { taille: 76, poids: 780, etroit: true, interligne: 80 });
+	titre(ctx, "L'Étranger d'Albert Camus, une phrase après l'autre", M, 230, t, 6, 13.1, { taille: 76, poids: 780, etroit: true, interligne: 80 });
 	const n = Math.round(melange(0, TOTAL, doux(segment(t, 6.2, 10.6))));
 	police(ctx, { taille: 120, poids: 800, etroit: true });
 	const large = ctx.measureText(nombreFr(n)).width;
 	compteur(ctx, nombreFr(n), M, 1170, { taille: 120, alpha: lettre * segment(t, 6, 6.4) });
 	ecrire(ctx, 'phrases', M + large + 20, 1170, { taille: 40, poids: 600, couleur: SOURDINE, alpha: lettre * segment(t, 6, 6.4) });
-	ecrire(ctx, 'Chaque trait est une phrase.', M, 1240, { taille: 34, poids: 500, alpha: lettre * sortie(segment(t, 7.2, 7.8)) });
-	ecrire(ctx, 'Plus elle est longue, plus il descend.', M, 1284, { taille: 34, poids: 500, couleur: SOURDINE, alpha: lettre * sortie(segment(t, 8.2, 8.8)) });
+	ecrire(ctx, 'Chaque barre verticale est une phrase.', M, 1240, { taille: 34, poids: 500, alpha: lettre * sortie(segment(t, 7.2, 7.8)) });
+	ecrire(ctx, 'Plus elle est longue, plus la barre descend.', M, 1284, { taille: 34, poids: 500, couleur: SOURDINE, alpha: lettre * sortie(segment(t, 8.2, 8.8)) });
 
 	const enZoom = t > 17.6 && t < 30;
 	if (!enZoom) separations(ctx, v, v.y + v.h + 20, visible * segment(t, 10.4, 11.2) * (t > 17 ? 1 - segment(t, 17, 17.6) : 1));
@@ -452,7 +451,7 @@ function sceneLivre(ctx: Ctx, d: Donnees, t: number) {
 
 	if (t > 13 && t < 30) {
 		titre(ctx, 'La chaleur des mots.', M, 230, t, 13.2, 17.5, { taille: 76, poids: 780, etroit: true, couleur: couleur(40) });
-		titre(ctx, 'Elle culmine au meurtre, sur la plage.', M, 230, t, 17.6, 29.9, { taille: 76, poids: 780, etroit: true, interligne: 80 });
+		titre(ctx, 'Cette chaleur qui culmine lors du meurtre sur la plage.', M, 230, t, 17.6, 29.9, { taille: 76, poids: 780, etroit: true, interligne: 80 });
 		const lexique = ['soleil', 'chaleur', 'brûlant', 'sueur', 'éblouissant', 'lumière'];
 		const al = fenetre(t, 14.2, 17.6, 0.4, 0.4);
 		let cx = M;
@@ -535,7 +534,7 @@ function sceneVoix(ctx: Ctx, t: number) {
 		ecrire(ctx, nom, ex, ey + 32, { taille: 26, poids: 600, couleur: c === 2 ? VOIX : ENCRE, align, alpha: a * borne(v2), contour: true });
 	}
 	titre(ctx, 'Il ralentit devant la mort.', M, 1180, t, 45, 48.8, { taille: 64, poids: 780, etroit: true, couleur: VOIX });
-	ecrire(ctx, 'Calculé sur 2 274 phrases, chacune chronométrée dans la lecture.', M, 1250, { taille: 28, couleur: SOURDINE, alpha: a * segment(t, 45.6, 46.2) });
+	ecrire(ctx, 'Calculé sur un total de 2274 phrases chronométrées', M, 1250, { taille: 28, couleur: SOURDINE, alpha: a * segment(t, 45.6, 46.2) });
 }
 
 function piste(ctx: Ctx, d: Donnees, t: number, i: number, y: number, nom: string, teinte: string, alpha: number) {
@@ -561,7 +560,7 @@ function sceneCompare(ctx: Ctx, d: Donnees, t: number) {
 	if (t < 48.6 || t > 67) return;
 	const a = Math.min(segment(t, 48.8, 49.3), 1 - doux(segment(t, 66.2, 67)));
 	titre(ctx, 'Même longueur, autre tempo.', M, 230, t, 48.8, 66.8, { taille: 76, poids: 780, etroit: true });
-	piste(ctx, d, t, 2139, 380, "Lent : l'aumônier, au chapitre de l'exécution", ENCRE, a);
+	piste(ctx, d, t, 2139, 380, "Lent : l'aumônier dans le chapitre de l'exécution", ENCRE, a);
 	piste(ctx, d, t, 747, 820, 'Rapide : Raymond et la police', VOIX, a * segment(t, 49.4, 50));
 	const ecart = fenetre(t, 64.6, 66.8, 0.5, 0.5);
 	if (ecart > 0) {
@@ -579,7 +578,7 @@ function sceneProces(ctx: Ctx, t: number) {
 	if (t < 66.4 || t > 76) return;
 	const a = Math.min(segment(t, 66.6, 67.2), 1 - doux(segment(t, 75.2, 76)));
 	const v: Vue = { ...VUE_LIVRE, y: 800, h: 320, alpha: a };
-	titre(ctx, 'Au procès, dix petits faits reviennent contre Meursault.', M, 230, t, 66.7, 75.8, { taille: 72, poids: 780, etroit: true, interligne: 76 });
+	titre(ctx, 'Au procès, dix faits de la 1ʳᵉ partie reviennent contre Meursault.', M, 230, t, 66.7, 75.8, { taille: 72, poids: 780, etroit: true, interligne: 76 });
 	separations(ctx, v, v.y + v.h, a * 0.8);
 	bande(ctx, v);
 	const etapes = faits.map((f) => f.id);
@@ -595,8 +594,8 @@ function sceneProces(ctx: Ctx, t: number) {
 function sceneFin(ctx: Ctx, t: number) {
 	if (t < 75.6) return;
 	const a = segment(t, 75.8, 76.4) * (1 - segment(t, DUREE - 0.4, DUREE));
-	titre(ctx, "L'Étranger,", M, 520, t, 75.9, DUREE + 1, { taille: 104, poids: 800, etroit: true });
-	titre(ctx, 'phrase par phrase.', M, 630, t, 76.1, DUREE + 1, { taille: 104, poids: 800, etroit: true });
+	titre(ctx, "L'Étranger,", M, 540, t, 75.9, DUREE + 1, { taille: 84, poids: 800, etroit: true });
+	titre(ctx, "une phrase après l'autre", M, 636, t, 76.1, DUREE + 1, { taille: 84, poids: 800, etroit: true });
 	ecrire(ctx, 'La chaleur des mots, la voix de Camus, le procès.', M, 760, { taille: 36, poids: 500, couleur: SOURDINE, alpha: a * segment(t, 76.6, 77.2) });
 	const lignes = [
 		'Texte : Albert Camus, L’Étranger, 1942.',
