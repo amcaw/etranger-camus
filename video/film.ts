@@ -403,6 +403,8 @@ function sceneOuverture(ctx: Ctx, d: Donnees, t: number) {
 	ctx.fillRect(M, 520, largeur, 4);
 	ctx.globalAlpha = 1;
 	ecrire(ctx, 'En 1954, Albert Camus lit son roman L’Étranger pour la radio', M, 900, { taille: 34, poids: 500, couleur: VOIX, alpha: a * sortie(segment(t, 3.1, 3.7)) });
+	ecrire(ctx, "L'écrivain ne lit pas toutes les pages à la même vitesse.", M, 980, { taille: 34, poids: 500, alpha: a * sortie(segment(t, 3.6, 4.1)) });
+	ecrire(ctx, 'Voici où il ralentit.', M, 1026, { taille: 34, poids: 500, alpha: a * sortie(segment(t, 3.8, 4.3)) });
 }
 
 const VUE_LIVRE: Vue = { d0: 0, d1: TOTAL, y: 600, h: 430, pousse: TOTAL + 1, chaleur: TOTAL + 1, alpha: 1 };
@@ -598,10 +600,10 @@ function sceneFin(ctx: Ctx, t: number) {
 	titre(ctx, "une phrase après l'autre", M, 636, t, 76.1, DUREE + 1, { taille: 84, poids: 800, etroit: true });
 	ecrire(ctx, 'La chaleur des mots, la voix de Camus, le procès.', M, 760, { taille: 36, poids: 500, couleur: SOURDINE, alpha: a * segment(t, 76.6, 77.2) });
 	const lignes = [
-		'Texte : Albert Camus, L’Étranger, 1942.',
+		'Texte : Albert Camus, L’Étranger, Gallimard, 1942.',
 		'Voix : le roman lu par son auteur, Club d’Essai de la RTF, 1954.',
 		'Musique : « Mirage », Kevin MacLeod (incompetech.com), CC BY 4.0.',
-		'Analyse et page réalisées avec Claude Code.'
+		'Analyse, page et montage de la vidéo réalisés avec Claude Code.'
 	];
 	lignes.forEach((l, k) => ecrire(ctx, l, M, 1120 + k * 42, { taille: 26, couleur: SOURDINE, alpha: a * segment(t, 77.2 + k * 0.2, 77.8 + k * 0.2) }));
 	const v: Vue = { ...VUE_LIVRE, y: 860, h: 180, alpha: a * segment(t, 76.2, 77) };

@@ -271,7 +271,7 @@
 		<section class="sources" aria-labelledby="titre-sources">
 			<h2 id="titre-sources">Sources</h2>
 			<ul>
-				<li>Albert Camus, <cite>L'Étranger</cite>, 1942.</li>
+				<li>Albert Camus, <cite>L'Étranger</cite>, Gallimard, 1942.</li>
 				<li>
 					Livre audio du roman « L'Étranger », écrit et lu par son auteur Albert Camus, diffusé au Club d'Essai de la RTF en 1954.
 					<a href={LECTURE_EN_LIGNE} target="_blank" rel="noopener">À écouter sur YouTube</a>.
